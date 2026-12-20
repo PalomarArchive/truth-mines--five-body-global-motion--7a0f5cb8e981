@@ -1,0 +1,84 @@
+{
+  "title": "Almost-Everywhere Global Classical Motion for Five Newtonian Bodies (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving that for every fixed choice of five positive masses m₁, ..., m₅ > 0 (G = 1), Lebesgue almost every initial state in (ℝ³)⁵ × (ℝ³)⁵ admits a global, collision-free classical solution of the Newtonian five-body equations on all of ℝ (Barry Simon's Problem 1A, N = 5; Xue 2020, Conjecture 1.1; AIM Open Problem 131). Zero custom definitions in Challenge.lean; verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and strictly the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Newtonian five-body problem",
+    "noncollision singularities",
+    "Painleve conjecture",
+    "Barry Simon Problem 1A",
+    "celestial mechanics",
+    "global existence"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://hexagonmath.org/2612.03496v1",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.4310/CDM.2020.v2020.n1.a4",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0002-9947-1971-0295648-8",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/S0002-9947-1973-0321386-0",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0022-0396(77)90100-0",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/2946572",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4310/ACTA.2020.v224.n2.a2",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/3-540-07171-7_18",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0022-0396(91)90110-U",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4064/dm231110-23-1",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2609.00793",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2609.00876",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}

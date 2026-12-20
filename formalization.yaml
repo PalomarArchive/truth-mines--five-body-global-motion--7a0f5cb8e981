@@ -1,0 +1,287 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Almost-Everywhere Global Classical Motion for Five Newtonian Bodies"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving almost-everywhere global classical
+    existence for the Newtonian five-body problem in ℝ³ (Barry Simon's Problem 1A, 1984; Xue,
+    Curr. Dev. Math. 2020, Conjecture 1.1; AIM Open Problem 131, for N = 5).
+    The single compared theorem `FiveBodyGlobalMotion.almost_everywhere_global` in Challenge.lean
+    contains zero custom definitions and uses Lean 4 core and Mathlib primitives exclusively:
+    for every fixed vector of five positive masses `m : Fin 5 → ℝ` (`∀ i, 0 < m i`), with
+    gravitational constant normalized to `G = 1`, for Lebesgue almost every initial state
+    `z : (Fin 5 → EuclideanSpace ℝ (Fin 3)) × (Fin 5 → EuclideanSpace ℝ (Fin 3))`, there exist
+    trajectories `q u : ℝ → Fin 5 → EuclideanSpace ℝ (Fin 3)` with `(q 0, u 0) = z` such that
+    for every `t : ℝ`, `q t` is injective (collision-free) and `(q, u)` satisfies the Newtonian
+    five-body differential equations `q̇ᵢ(t) = uᵢ(t)` and
+    `u̇ᵢ(t) = ∑_{j ≠ i} (mⱼ / ‖qⱼ(t) - qᵢ(t)‖³) • (qⱼ(t) - qᵢ(t))` for every `i : Fin 5`.
+    Both collision singularities and finite-time noncollision singularities lie inside the
+    exceptional Lebesgue null set, with no randomness hypothesis on the masses and no
+    assumption on final cluster decompositions or asymptotic scattering behavior.
+    The companion mathematical paper is deposited at Hexagon (`hexagon:2612.03496v1`).
+    Scope boundary: gravitational constant rescaling `G ≠ 1`, general arbitrary-interval
+    uniqueness (`Proposition 1.2` in `hexagon:2612.03496v1`), particle counts `N ≥ 6`, and
+    Hausdorff-dimension estimates on the singular null set are outside the compared Lean theorem.
+    `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 181
+    internal modules with zero `sorry` outside Challenge.lean, zero `native_decide`, zero
+    `_private` constants in Challenge.lean, and strictly the three standard Lean axioms
+    (`propext`, `Classical.choice`, `Quot.sound`).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.DS
+    - math-ph
+    - math.CA
+  msc2020:
+    - "70F10"
+    - "37N05"
+    - "70F16"
+    - "34A12"
+sources:
+  - title: "Original proof and Lean 4 formalization of almost-everywhere global classical motion for five Newtonian bodies"
+    type: original-proof
+    relationship: other
+    note: >-
+      Original proof and Lean 4 formalization establishing `FiveBodyGlobalMotion.almost_everywhere_global`
+      for five Newtonian point masses in ℝ³ with arbitrary fixed positive masses.
+  - title: "Almost-Everywhere Global Classical Motion for Five Newtonian Bodies"
+    type: paper
+    id: "https://hexagonmath.org/2612.03496v1"
+    location: "Hexagon preprint hexagon:2612.03496v1 (2026-12-18)"
+    authors:
+      - Toru Tanaka
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Companion mathematical exposition prepared alongside the Lean 4 formalization by the same
+      human sponsor and submitter (Toru Tanaka, ORCID 0009-0000-1892-9641). Theorem 1.1 corresponds
+      to `FiveBodyGlobalMotion.almost_everywhere_global`; Proposition 1.2 (arbitrary-interval
+      uniqueness) and Remark 10.1 (the N = 6 obstruction) are expository and not stated as
+      separate compared Lean declarations.
+  - title: "Fifteen problems in mathematical physics"
+    type: paper
+    location: "Perspectives in Mathematics: Anniversary of Oberwolfach 1984 (Birkhäuser, Basel, 1984), pp. 423-454, Problem 1A"
+    authors:
+      - Barry Simon
+    relationship: background
+    note: >-
+      Poses Problem 1A asking whether the set of initial data in Newtonian N-body gravitation
+      leading to finite-time singularities (collision or noncollision) has Lebesgue measure zero.
+  - title: "On the Painlevé conjecture"
+    type: paper
+    id: "doi:10.4310/CDM.2020.v2020.n1.a4"
+    location: "Current Developments in Mathematics 2020 (2022), no. 1, 157-206, Conjecture 1.1"
+    authors:
+      - Jinxin Xue
+    relationship: background
+    note: >-
+      Surveys the Painlevé conjecture and states Conjecture 1.1 on the Lebesgue measure-zero
+      improbability of finite-time singularities in Newtonian N-body systems.
+  - title: "Problem 131: Almost-everywhere global existence for Newtonian gravitation"
+    type: other
+    id: "https://github.com/MColbrook/AIM/blob/6a6d38b421740201df117e607c6d61630beb0a4d/problems/131-almost-sure-global-newtonian-motion.md"
+    location: "MColbrook/AIM Open Applied Problems collection, Problem 131 (pinned commit 6a6d38b4)"
+    authors:
+      - "AIM Problem List (MColbrook/AIM)"
+    relationship: background
+    note: >-
+      Curated problem statement for almost-everywhere global Newtonian motion (`N ≥ 5`).
+  - title: "Improbability of collisions in Newtonian gravitational systems"
+    type: paper
+    id: "doi:10.1090/S0002-9947-1971-0295648-8"
+    location: "Transactions of the American Mathematical Society 162 (1971), 267-271 (Erratum: vol. 168, 1972, 521)"
+    authors:
+      - Donald G. Saari
+    relationship: background
+    note: >-
+      Establishes that initial configurations leading to collisions have Lebesgue measure zero in
+      Newtonian N-body systems.
+  - title: "Improbability of collisions in Newtonian gravitational systems. II"
+    type: paper
+    id: "doi:10.1090/S0002-9947-1973-0321386-0"
+    location: "Transactions of the American Mathematical Society 181 (1973), 351-368"
+    authors:
+      - Donald G. Saari
+    relationship: background
+    note: >-
+      Completes the measure-zero proof for collision singularities in the Newtonian N-body problem
+      for all N ≥ 2.
+  - title: "A global existence theorem for the four-body problem of Newtonian mechanics"
+    type: paper
+    id: "doi:10.1016/0022-0396(77)90100-0"
+    location: "Journal of Differential Equations 26 (1977), no. 1, 80-111"
+    authors:
+      - Donald G. Saari
+    relationship: background
+    note: >-
+      Proves almost-everywhere global collision-free classical existence for the Newtonian
+      four-body problem (N = 4).
+  - title: "The existence of noncollision singularities in Newtonian systems"
+    type: paper
+    id: "doi:10.2307/2946572"
+    location: "Annals of Mathematics (2) 135 (1992), no. 3, 411-468"
+    authors:
+      - Zhihong Xia
+    relationship: background
+    note: >-
+      Proves Painlevé's conjecture by constructing noncollision singularities for N = 5 bodies in
+      ℝ³, establishing that the exceptional singular set in Theorem 1.1 is nonempty.
+  - title: "Non-collision singularities in a planar 4-body problem"
+    type: paper
+    id: "doi:10.4310/ACTA.2020.v224.n2.a2"
+    location: "Acta Mathematica 224 (2020), no. 2, 253-388"
+    authors:
+      - Jinxin Xue
+    relationship: background
+    note: >-
+      Constructs noncollision singularities in a planar four-body problem.
+  - title: "Solutions of the collinear four body problem which become unbounded in finite time"
+    type: paper
+    id: "doi:10.1007/3-540-07171-7_18"
+    location: "Dynamical Systems, Theory and Applications, Lecture Notes in Physics 38 (Springer, 1975), 573-597"
+    authors:
+      - John N. Mather
+      - Richard McGehee
+    relationship: background
+    note: >-
+      Constructs regularized collinear four-body solutions becoming unbounded in finite time.
+  - title: "The existence of pseudocollisions in the plane"
+    type: paper
+    id: "doi:10.1016/0022-0396(91)90110-U"
+    location: "Journal of Differential Equations 89 (1991), no. 1, 1-68"
+    authors:
+      - Joseph L. Gerver
+    relationship: background
+    note: >-
+      Constructs planar pseudocollisions in N-body systems for sufficiently large 3n-body
+      configurations.
+  - title: "Improbability results for non-collision orbits of Xia type"
+    type: paper
+    id: "doi:10.4064/dm231110-23-1"
+    location: "Dissertationes Mathematicae 601 (2025), 1-88"
+    authors:
+      - Manuel Quaschner
+    relationship: background
+    note: >-
+      Proves measure-zero results for special families of noncollision orbits, including five-body
+      orbits of Xia type under mass restrictions.
+  - title: "Blow-Up, Asymptotics, and Improbability of Collision Singularities in the n-Body Problem"
+    type: paper
+    id: "arXiv:2609.00793"
+    location: "arXiv:2609.00793v1 [math.DS] (September 2026)"
+    authors:
+      - Nathan Duignan
+      - Manuel Quaschner
+    relationship: background
+    note: >-
+      Provides a blow-up proof of the Lebesgue measure-zero improbability of collision
+      singularities (Corollary 5.5).
+  - title: "A general improbability result for non-collision singularities as subsystems with at most four particles"
+    type: paper
+    id: "arXiv:2609.00876"
+    location: "arXiv:2609.00876v1 [math.DS] (September 2026)"
+    authors:
+      - Manuel Quaschner
+    relationship: background
+    note: >-
+      Proves measure-zero improbability for singular orbits decomposing into final clusters with
+      total collision or four-particle noncollision subsystems having nonparallel asymptotic
+      directions.
+  - title: "Leçons sur la théorie analytique des équations différentielles, professées à Stockholm (septembre, octobre, novembre 1895)"
+    type: book
+    location: "A. Hermann, Paris, 1897"
+    authors:
+      - Paul Painlevé
+    relationship: background
+    note: >-
+      Classifies finite-time singularities for N = 3 (all are collisions) and poses the Painlevé
+      conjecture on noncollision singularities for N ≥ 4.
+  - title: "Sur les singularités du problème des n corps"
+    type: paper
+    location: "Arkiv för Matematik, Astronomi och Fysik 4 (1908), no. 32, 1-4"
+    authors:
+      - Hugo von Zeipel
+    relationship: background
+    note: >-
+      Proves that every noncollision singularity in the Newtonian N-body problem must be unbounded.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of `FiveBodyGlobalMotion.almost_everywhere_global`
+    in Challenge.lean with zero custom definitions, zero `sorry` outside Challenge.lean, zero
+    `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three standard
+    Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Out of scope: `G ≠ 1` rescaling,
+    general arbitrary-interval uniqueness (`Proposition 1.2` in `hexagon:2612.03496v1`), particle
+    counts `N ≥ 6`, and Hausdorff-dimension bounds on the exceptional singular set.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI agent workflows under human sponsorship and supervision by Toru Tanaka materially
+        contributed across all stages: (1) mathematical proof development and initial Lean 4
+        formalization using OpenAI Codex, Google Gemini, and Anthropic Claude (per-commit model
+        identifiers were not logged in the upstream development repository); and (2) an
+        Antigravity agent session on 2026-12-20 carrying out standalone MIT packaging, Lean 4.35.0
+        `module`-system porting across 181 modules, zero-definition `Challenge.lean` isolation,
+        live citation and Palomar Registry verification, deterministic hygiene auditing, and
+        remote Lean 4.35.0 / Palomar Comparator verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proof, checking that `FiveBodyGlobalMotion.almost_everywhere_global` in Solution.lean matches
+    the type in Challenge.lean using only the permitted standard axioms (`propext`,
+    `Classical.choice`, `Quot.sound`). Literature searches, priority checks, and companion-preprint
+    correspondence are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Five modeling and scope details deserve explicit disclosure:
+    (1) Zero custom definitions in Challenge.lean: `FiveBodyGlobalMotion.almost_everywhere_global`
+    exports 1 constant and 0 `_private` constants, using only Lean 4 core and Mathlib primitives
+    (`Fin 5`, `EuclideanSpace ℝ (Fin 3)`, `MeasureTheory.ae` with respect to standard Lebesgue
+    `volume` on the 30-dimensional product space `(Fin 5 → EuclideanSpace ℝ (Fin 3)) ×
+    (Fin 5 → EuclideanSpace ℝ (Fin 3))`, `Function.Injective`, `HasDerivAt`, `Finset.univ.erase`,
+    and the Euclidean norm).
+    (2) Gravitational constant normalization: the theorem sets `G = 1`. The same conclusion for
+    any fixed `G > 0` follows from the invertible linear rescaling `(q_G, u_G) = G^(1/3) (q_1, u_1)`
+    preserving Lebesgue null sets, which is not separately stated as a compared Lean theorem.
+    (3) Existence vs. uniqueness: `almost_everywhere_global` asserts global existence of a
+    collision-free classical solution `(q, u)` on `ℝ` for Lebesgue almost every initial state.
+    Internal declarations certify forward-interval agreement on `[0, T]` with the canonical
+    symplectic Euler limit (`FiveBodyGlobalMotion.Regular.on_path`) and half-line time reversal
+    (`FiveBodyGlobalMotion.Regular.reverse`), while arbitrary-interval uniqueness and maximal-solution
+    uniqueness (`Proposition 1.2` in `hexagon:2612.03496v1`) are not stated as separate compared
+    Lean theorems.
+    (4) Fixed particle count `N = 5`: the theorem holds for every fixed choice of five positive
+    masses `m₁, ..., m₅ > 0` in `ℝ³`; particle counts `N ≥ 6` (`Remark 10.1` in
+    `hexagon:2612.03496v1`) and Hausdorff-dimension estimates on the exceptional singular set are
+    outside scope.
+    (5) Literature priority disclaimer: live queries against the Palomar Registry on 2026-12-20
+    found zero existing entries addressing almost-everywhere global motion for the Newtonian
+    five-body problem or Barry Simon's Problem 1A, and the cited literature establishes
+    collision improbability for all `N ≥ 2` (Saari 1971, 1973), global existence for `N = 4`
+    (Saari 1977), and partial noncollision-improbability classes (Quaschner 2025, 2026;
+    Duignan–Quaschner 2026); however, this repository does not claim exhaustive verification of
+    global mathematical priority across all published or unpublished sources.
+review:
+  status: unreviewed
+  notes: >-
+    No independent human mathematical peer review has been performed. Toru Tanaka serves as human
+    sponsor and responsible maintainer without claiming human verification of the mathematical
+    proof. Only mechanical Lean 4.35.0 kernel compilation, axiom auditing, zero-_private Challenge
+    checking, and Palomar Comparator verification have been completed on the formal proof.
+alignment:
+  namespace: FiveBodyGlobalMotion
+  statements:
+    - source: "Companion preprint hexagon:2612.03496v1, Theorem 1.1 (Barry Simon Problem 1A / Xue 2020 Conjecture 1.1 / AIM Problem 131 for N = 5): for every fixed choice of five positive masses m₁, ..., m₅ > 0 (G = 1), Lebesgue almost every initial state in (ℝ³)⁵ × (ℝ³)⁵ admits a global, collision-free classical solution of the Newtonian five-body equations on all of ℝ"
+      lean: "FiveBodyGlobalMotion.almost_everywhere_global"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, and Palomar Comparator)."
