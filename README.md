@@ -97,5 +97,6 @@ lake comparator --config comparator.json
 ## Authorship, AI Disclosure, and License
 
 - **Human sponsor and maintainer**: Toru Tanaka ([ORCID 0009-0000-1892-9641](https://orcid.org/0009-0000-1892-9641)).
+- **Upstream provenance**: Carried forward from [`tomato414941/truth-mines`](https://github.com/tomato414941/truth-mines/tree/9286830d8ae2cda28bc87ec04a8d87cb0a7729ca/TruthMines/FiveBody) (`TruthMines/FiveBody` at commit `9286830d8ae2cda28bc87ec04a8d87cb0a7729ca`, PR `#759`), porting all 181 Lean modules into the standalone `FiveBodyGlobalMotion` namespace in Lean 4.35.0 `module` syntax and isolating `FiveBodyGlobalMotion.almost_everywhere_global` in a zero-custom-definition `Challenge.lean` for Palomar Comparator verification.
 - **AI disclosure**: AI systems (OpenAI Codex, Google Gemini, and Anthropic Claude) materially contributed across proof development, Lean 4 formalization, standalone packaging, and pre-submission auditing under human supervision. No independent human mathematical peer review has been completed; verification rests on Lean 4.35.0 kernel checking and Palomar Comparator.
 - **License**: Released under the MIT License; see [`LICENSE`](LICENSE).

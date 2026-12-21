@@ -208,6 +208,17 @@ sources:
     relationship: background
     note: >-
       Proves that every noncollision singularity in the Newtonian N-body problem must be unbounded.
+related_formalizations:
+  - id: https://github.com/tomato414941/truth-mines/tree/9286830d8ae2cda28bc87ec04a8d87cb0a7729ca/TruthMines/FiveBody
+    relationship: adapts
+    note: >-
+      Upstream Lean 4.35.0 development in tomato414941/truth-mines (commit
+      9286830d8ae2cda28bc87ec04a8d87cb0a7729ca, PR #759), carrying forward all 181 Lean modules
+      from TruthMines/FiveBody into the standalone FiveBodyGlobalMotion namespace under MIT
+      licensing, porting them to Lean 4.35.0 module syntax (public imports, @[expose] public
+      noncomputable sections, two direct Mathlib imports, and five previously private helper defs
+      referenced by public defs), and isolating FiveBodyGlobalMotion.almost_everywhere_global
+      into a zero-custom-definition Challenge.lean for Palomar Comparator verification.
 status:
   scope: >-
     Complete sorry-free Lean 4.35.0 formalization of `FiveBodyGlobalMotion.almost_everywhere_global`
@@ -229,8 +240,10 @@ automation:
         AI agent workflows under human sponsorship and supervision by Toru Tanaka materially
         contributed across all stages: (1) mathematical proof development and initial Lean 4
         formalization using OpenAI Codex, Google Gemini, and Anthropic Claude (per-commit model
-        identifiers were not logged in the upstream development repository); and (2) an
-        Antigravity agent session on 2026-12-20 carrying out standalone MIT packaging, Lean 4.35.0
+        identifiers were not logged in the upstream development repository
+        tomato414941/truth-mines, TruthMines/FiveBody at commit
+        9286830d8ae2cda28bc87ec04a8d87cb0a7729ca); and (2) Antigravity agent sessions on
+        2026-12-20 and 2026-12-21 carrying out standalone MIT packaging, Lean 4.35.0
         `module`-system porting across 181 modules, zero-definition `Challenge.lean` isolation,
         live citation and Palomar Registry verification, deterministic hygiene auditing, and
         remote Lean 4.35.0 / Palomar Comparator verification.
