@@ -42,12 +42,23 @@ classification:
     - "70F16"
     - "34A12"
 sources:
-  - title: "Original proof and Lean 4 formalization of almost-everywhere global classical motion for five Newtonian bodies"
-    type: original-proof
-    relationship: other
+  - title: "Almost-everywhere global motion for five Newtonian bodies (TruthMines/FiveBody)"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/9286830d8ae2cda28bc87ec04a8d87cb0a7729ca/TruthMines/FiveBody"
+    location: "GitHub repository tomato414941/truth-mines, commit 9286830d8ae2cda28bc87ec04a8d87cb0a7729ca (PR #759, 2026-12-17)"
+    authors:
+      - Toru Tanaka
+    relationship: adapts
+    author_endorsement: participated
     note: >-
-      Original proof and Lean 4 formalization establishing `FiveBodyGlobalMotion.almost_everywhere_global`
-      for five Newtonian point masses in ℝ³ with arbitrary fixed positive masses.
+      Earlier pinned Lean 4.35.0 development by the same human sponsor and maintainer (Toru Tanaka,
+      ORCID 0009-0000-1892-9641) that first presented the substantive proof of almost-everywhere
+      global classical motion for five Newtonian bodies. This standalone submission adapts that
+      upstream development by carrying forward all 181 Lean modules into the standalone
+      `FiveBodyGlobalMotion` namespace under MIT licensing, porting them to Lean 4.35.0 `module`
+      syntax, and isolating `FiveBodyGlobalMotion.almost_everywhere_global` in a zero-custom-definition
+      `Challenge.lean` for Palomar Comparator verification (also documented in
+      `related_formalizations`).
   - title: "Almost-Everywhere Global Classical Motion for Five Newtonian Bodies"
     type: paper
     id: "https://hexagonmath.org/2612.03496v1"
@@ -57,11 +68,11 @@ sources:
     relationship: other
     author_endorsement: participated
     note: >-
-      Companion mathematical exposition prepared alongside the Lean 4 formalization by the same
-      human sponsor and submitter (Toru Tanaka, ORCID 0009-0000-1892-9641). Theorem 1.1 corresponds
-      to `FiveBodyGlobalMotion.almost_everywhere_global`; Proposition 1.2 (arbitrary-interval
-      uniqueness) and Remark 10.1 (the N = 6 obstruction) are expository and not stated as
-      separate compared Lean declarations.
+      Companion mathematical exposition prepared alongside the upstream Lean 4 formalization by the
+      same human sponsor and submitter (Toru Tanaka, ORCID 0009-0000-1892-9641). Theorem 1.1
+      corresponds to `FiveBodyGlobalMotion.almost_everywhere_global`; Proposition 1.2
+      (arbitrary-interval uniqueness) and Remark 10.1 (the N = 6 obstruction) are expository and
+      not stated as separate compared Lean declarations.
   - title: "Fifteen problems in mathematical physics"
     type: paper
     location: "Perspectives in Mathematics: Anniversary of Oberwolfach 1984 (Birkhäuser, Basel, 1984), pp. 423-454, Problem 1A"
